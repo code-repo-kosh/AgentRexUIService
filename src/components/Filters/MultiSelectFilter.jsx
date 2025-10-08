@@ -8,6 +8,7 @@ export default function MultiSelectFilter({ onLocationChange }) {
   const [selectedItems, setSelectedItems] = useState([]); // Confirmed selections
   const [tempSelectedItems, setTempSelectedItems] = useState([]); // Temporary selections
   const dropdownRef = useRef(null);
+  const checkboxRefs = useRef({});
 
   const locations = [
     'All',
@@ -39,6 +40,20 @@ export default function MultiSelectFilter({ onLocationChange }) {
       setTempSelectedItems([...selectedItems]);
     }
   }, [isOpen, selectedItems]);
+
+  // Handle indeterminate state for "All" checkbox
+  useEffect(() => {
+    const allCheckbox = checkboxRefs.current['All'];
+    if (allCheckbox) {
+      const individualLocations = locations.filter(loc => loc !== 'All');
+      const selectedIndividualItems = tempSelectedItems.filter(item => item !== 'All');
+      const someSelected = selectedIndividualItems.length > 0;
+      const allSelected = individualLocations.every(loc => tempSelectedItems.includes(loc));
+      
+      // Set indeterminate when some (but not all) items are selected
+      allCheckbox.indeterminate = someSelected && !allSelected;
+    }
+  }, [tempSelectedItems]);
 
   const toggleItem = (item) => {
     if (item === 'All') {
@@ -146,6 +161,7 @@ export default function MultiSelectFilter({ onLocationChange }) {
                   <label key={location} className="option-item">
                     <input
                       type="checkbox"
+                      ref={el => checkboxRefs.current[location] = el}
                       checked={tempSelectedItems.includes(location)}
                       onChange={() => toggleItem(location)}
                       className="option-checkbox"
