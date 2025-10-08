@@ -1,0 +1,55 @@
+.summary-cards {
+  display: flex;
+  gap: 16px;
+  padding: 24px 0px;
+  background: #fff;
+  margin-top: 35px;
+}
+
+.summary-card {
+  cursor: pointer;
+  background: #fff;
+  border: 1px solid #dededf;
+  border-radius: 8px;
+  width: 200px;
+  text-align: left;
+  transition: box-shadow 0.2s ease;
+}
+
+.summary-card:hover {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.card-number {
+  font-size: 20px;
+  font-weight: 500;
+  color: #111827;
+  line-height: 1;
+  padding: 16px 24px;
+}
+
+.card-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: black;
+  background-color: #fafafa;
+  padding: 8px 24px;
+  border-bottom-left-radius: 8px;
+  border-bottom-right-radius: 8px;
+}
+
+.summary-card.processed .card-label {
+  color: #10b981;
+}
+
+.summary-card.not-processed .card-label {
+  color: #ef4444;
+}
+
+.summary-card.processed {
+  border: 1px solid #dededf;
+}
+
+.summary-card.not-processed {
+  border: 1px solid #dededf;
+}

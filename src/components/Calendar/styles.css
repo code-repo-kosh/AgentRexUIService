@@ -1,0 +1,355 @@
+#active-filter .label {
+	margin-left: 0 !important;
+}
+
+.default-calender {
+	background-color: #fff !important;
+	border-radius: 1rem;
+	display: flex;
+	align-items: center;
+	font-family: Lato, Helvetica Neue, Arial, Helvetica, sans-serif;
+}
+
+.real-periodical-label {
+	display: flex;
+	justify-content: space-between;
+	background-color: #dddddd;
+	height: 65px;
+	cursor: pointer;
+	border-top-left-radius: 1rem !important;
+	border-top-right-radius: 1rem !important;
+}
+
+.real-periodical-label button {
+	width: 50%;
+	padding: 1rem;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	border-top-right-radius: 1rem;
+	border-top-left-radius: 1rem;
+}
+.real-periodical-label button h1 {
+	font-size: 14px;
+	margin-bottom: 5px;
+	font-weight: 500;
+}
+.real-periodical-label button p {
+	font-size: 10px;
+	color: #666666;
+}
+
+.single_calendar .rdrCalendarWrapper {
+	border-top-left-radius: 1rem;
+	border-top-right-radius: 1rem;
+}
+.rdrDateDisplayWrapper {
+	display: none;
+}
+
+.monthnames {
+	margin-top: 1rem;
+	width: 100px;
+	height: 40px;
+}
+
+.monthnames button {
+	width: 30px;
+	height: 15px;
+}
+
+#calendar-header-container {
+	position: relative;
+	justify-content: center;
+}
+.calendar-header-box {
+	display: flex;
+	justify-content: center;
+}
+#calendar-header {
+	display: flex;
+	/* width: 400px; */
+	width: 60%;
+	height: 50px;
+	justify-content: space-between;
+	z-index: 1;
+	margin-bottom: -4rem;
+}
+#calendar-header button {
+	color: transparent;
+}
+
+#calendar-header .monthnames:last-child {
+	text-align: right;
+}
+#month-calendar {
+	z-index: 1;
+	top: 45px;
+	position: absolute;
+	height: 260px;
+	display: flex;
+	flex-wrap: wrap;
+	width: 100%;
+}
+#month-calendar div {
+	display: flex;
+	align-items: center;
+	width: 25%;
+	justify-content: center;
+	background-color: white;
+}
+
+#year-calendar {
+	z-index: 1;
+	top: 45px;
+	position: absolute;
+	height: 260px;
+	display: flex;
+	width: 100%;
+}
+
+#year-calendar .slide-year-calendar {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	padding: 0 0.2rem;
+	background-color: white;
+}
+#year-calendar .slide-year-calendar button {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: smaller;
+	border-radius: 5px;
+	width: 24px;
+	height: 24px;
+	background-color: rgb(247, 249, 252);
+	margin: 0.5rem;
+}
+
+#year-calendar .year-calendar-box {
+	display: flex;
+	flex-wrap: wrap;
+	width: 100%;
+}
+#year-calendar .year-calendar-box div {
+	display: flex;
+	align-items: center;
+	width: 25%;
+	justify-content: center;
+	background-color: white;
+}
+.activeElement {
+	cursor: pointer;
+	color: white;
+	background-color: rgb(61, 145, 255);
+	padding: 0.5rem 4rem;
+	border-radius: 1rem;
+}
+
+.rdrMonthAndYearWrapper {
+	padding-top: 0;
+	height: 50px;
+}
+
+.rdrMonthPicker {
+	display: none;
+}
+.rdrYearPicker {
+	display: none;
+}
+.rdrMonthName {
+	color: rgb(61, 145, 255);
+	width: 100px;
+	display: flex;
+	margin: 0 auto;
+	justify-content: center;
+	margin-top: -3rem;
+	margin-bottom: 1rem;
+}
+
+.rdrMonth {
+	height: 271px;
+}
+
+.calendar-header {
+	background-color: rgb(247, 249, 252);
+	display: flex;
+	justify-content: space-between;
+}
+.calendar-header .date-box-wraper {
+	display: flex;
+	height: 34px;
+}
+.calendar-header-buttons {
+	border-bottom-left-radius: 1rem;
+	border-bottom-right-radius: 1rem;
+}
+.calendar-header .date-box {
+	background-color: white;
+	/* width: fit-content; */
+	width: 110px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	padding: 0.3rem;
+	border-radius: 1rem;
+	height: 32px;
+}
+
+.calendar-header .date-dropdown .dropdown.icon {
+	margin-right: 1rem;
+}
+
+.calendar-header .date-dropdown .dropdown.icon {
+	margin-right: 1rem;
+}
+
+.ui.inline.dropdown.date-dropdown {
+	min-width: 212px !important;
+	border-radius: 1rem;
+	justify-content: space-between;
+	padding-right: 0;
+	height: 28px;
+	padding-left: 1rem;
+	background-color: white;
+}
+
+.ui.inline.dropdown.date-dropdown {
+	display: flex;
+	align-items: center;
+}
+
+.ui.inline.dropdown.date-dropdown > .divider.text {
+	padding-right: 1rem;
+	font-weight: 400;
+}
+.calendar-btn-container {
+	display: flex;
+	border-top: 1px solid rgb(194, 194, 194);
+	padding: 10px;
+	border-bottom-left-radius: 1rem;
+	border-bottom-right-radius: 1rem;
+}
+
+@media screen and (max-width: 1280px) {
+	.ui.inline.dropdown.date-dropdown {
+		justify-content: space-between;
+		padding-right: 0;
+		min-width: 122px;
+		height: 32px;
+	}
+}
+
+@media screen and (min-width: 768px) {
+	.ui.modal {
+		width: auto;
+	}
+}
+@media screen and (max-width: 768px) {
+	.ui.modal {
+		width: auto;
+	}
+	.rdrCalendarWrapper {
+		width: 100%;
+	}
+	.default-calender {
+		margin-bottom: 0.5rem;
+	}
+}
+@media screen and (max-width: 700px) {
+	.ui.modal.new_calender {
+		width: 95%;
+	}
+	.calendar-header div .ui.inline.dropdown.date-dropdown {
+		min-width: 150px !important;
+	}
+	#year-calendar .year-calendar-box div .activeElement {
+		padding: 0.5rem 1rem;
+	}
+	#month-calendar div .activeElement {
+		padding: 0.5rem 1rem;
+	}
+}
+
+@media screen and (max-width: 415px) {
+	.calendar-header {
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		align-items: center;
+	}
+
+	#calendar-header {
+		width: 66%;
+	}
+
+	#calendar-header .monthnames:first-child {
+		display: flex;
+		padding-right: 1rem;
+		padding-top: 0.3rem;
+		justify-content: start;
+	}
+
+	#calendar-header .monthnames:last-child {
+		display: flex;
+		padding-left: 1rem;
+		padding-top: 0.3rem;
+		justify-content: end;
+	}
+	#year-calendar .year-calendar-box div .activeElement {
+		padding: 0.5rem 1rem;
+	}
+	#month-calendar div .activeElement {
+		padding: 0.5rem 1rem;
+	}
+	.monthnames {
+		width: 130px;
+	}
+	.calendar-header .date-box-wraper {
+		margin-bottom: 0.5rem;
+	}
+}
+
+.calendar-month-header {
+	display: flex;
+	flex-wrap: wrap;
+	height: 260px;
+}
+
+.calendar-month-header-item {
+	display: flex;
+    align-items: center;
+    width: 145px;
+	height: 80px;
+    justify-content: center;
+   
+}
+
+.calendar-years-container {
+	display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.current-month-year {
+	margin-top: 1rem;
+}
+
+.arrow-icon {
+	align-items: center;
+    background-color: #f7f9fc;
+    border-radius: 5px;
+    display: flex;
+    font-size: smaller;
+    height: 24px;
+    justify-content: center;
+    margin: .5rem;
+    width: 24px;
+}
+
+.disabled-month {
+	cursor: not-allowed !important;
+	opacity: 0.5;
+}

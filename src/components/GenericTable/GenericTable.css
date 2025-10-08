@@ -1,0 +1,315 @@
+.generic-table-container {
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border: 1px solid #f0f0f0;
+}
+.processed-cell {
+  width: 100px;
+}
+
+.processed-cell img {
+  width: 20px;
+}
+.table-scroll-container {
+  flex: 1;
+  overflow: auto;
+  position: relative;
+}
+
+.table-header {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.ant-table-body{
+  height: 374px;
+}
+
+.download-btn {
+  /* background: #1890ff; */
+  border: none;
+  border-radius: 6px;
+  padding: 8px 16px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+
+.generic-table .ant-table-thead > tr > th {
+  color: #ffffff;
+  font-weight: 600;
+  padding: 16px 8px !important;
+}
+
+.generic-table .ant-table-tbody > tr {
+  transition: background-color 0.3s ease;
+}
+
+/* Alternating row colors - using data attributes for better control */
+.generic-table .ant-table-tbody > tr[data-row-index="even"] {
+  background: white !important;
+}
+
+.generic-table .ant-table-tbody > tr[data-row-index="odd"] {
+  background: #fafafa !important;
+}
+
+/* Ensure expanded rows don't interfere with alternating colors */
+.generic-table .ant-table-expanded-row {
+  background: transparent !important;
+}
+
+.generic-table .ant-table-expanded-row > td {
+  background: transparent !important;
+  padding: 0 !important;
+}
+
+/* Force alternating colors on data rows only */
+.generic-table .ant-table-tbody > tr:not(.ant-table-expanded-row) {
+  background: white;
+}
+
+.generic-table .ant-table-tbody > tr:not(.ant-table-expanded-row):nth-of-type(odd) {
+  background: #fafafa;
+}
+
+.generic-table .ant-table-tbody > tr:not(.ant-table-expanded-row):nth-of-type(even) {
+  background: white;
+}
+
+/* Additional row classes for better control */
+.generic-table .table-row-even {
+  background: white !important;
+}
+
+.generic-table .table-row-odd {
+  background: #fafafa !important;
+}
+
+/* Ensure expanded content matches parent row background */
+.generic-table .table-row-even .expanded-row-content {
+  background: white !important;
+}
+
+.generic-table .table-row-odd .expanded-row-content {
+  background: #fafafa !important;
+}
+
+/* Ensure expanded rows don't affect the alternating pattern */
+.generic-table .ant-table-expanded-row + tr {
+  background: inherit !important;
+}
+
+.generic-table .ant-table-tbody > tr > td {
+  padding: 12px;
+  color: #000000;
+}
+.ant-table-cell{
+  border-right: 0px !important;
+  border-left: 0px !important;
+}
+.processed-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.processed-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.chevron {
+  font-size: 16px;
+  color: black;
+}
+
+.expand-icon {
+  font-size: 16px;
+  color: #666;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 3px;
+}
+
+.expanded-row-content {
+  padding: 16px;
+  box-shadow: inset 0 6px 5px -5px #c9c9c9, inset 0 0 0 -5px #c9c9c9, inset 0 0 0 -5px #c9c9c9, inset 0 0 0 -5px #c9c9c9;
+}
+.expanded-row-content .details-grid .detail-item {
+  display: flex;
+  flex-direction: column;
+  padding-top: .7rem;
+  padding-bottom: .7rem;
+
+}
+.expanded-row-content.odd{
+  background: white !important;
+}
+
+.expanded-row-content.even{
+  background: #fafafa !important;
+}
+
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 12px;
+}
+
+.detail-item {
+  display: flex;
+  /* flex-direction: column; */
+  align-items: start;
+  padding-left: 4rem;
+}
+
+.detail-label {
+  font-weight: 600;
+  color: #6c757d;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.detail-value {
+  color: #212529;
+  font-size: 10px;
+}
+
+.status-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #52c41a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.checkmark {
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.order-date-title {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.order-date-title span:first-child {
+  font-weight: 600;
+}
+
+.order-date-title span:last-child {
+  font-size: 0.85em;
+  opacity: 0.8;
+}
+
+.generic-table .ant-table-thead > tr > th {
+  color: black;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 16px;
+}
+
+.generic-table .ant-table-tbody > tr > td {
+  background: inherit !important;
+}
+
+.generic-table .ant-spin-dot {
+  color: #1890ff;
+}
+
+/* Pagination styling */
+.generic-table .ant-pagination {
+  padding: 16px 20px;
+  border-top: 1px solid #333;
+}
+
+.generic-table .ant-pagination .ant-pagination-item {
+  border: 1px solid #333;
+  color: #ffffff;
+}
+
+.generic-table .ant-pagination .ant-pagination-item:hover {
+  border-color: #1890ff;
+}
+
+.generic-table .ant-pagination .ant-pagination-item-active {
+  background: #1890ff;
+  border-color: #1890ff;
+}
+
+.generic-table .ant-pagination .ant-pagination-prev,
+.generic-table .ant-pagination .ant-pagination-next {
+  border: 1px solid #333;
+  color: #ffffff;
+}
+
+.generic-table .ant-pagination .ant-pagination-prev:hover,
+.generic-table .ant-pagination .ant-pagination-next:hover {
+  border-color: #1890ff;
+  color: #1890ff;
+}
+
+/* Infinite scroll styles */
+.infinite-scroll-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  color: #ffffff;
+  gap: 8px;
+  background: #2a2a2a;
+  border-top: 1px solid #333;
+}
+
+.infinite-scroll-end {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  color: #888888;
+  background: #2a2a2a;
+  border-top: 1px solid #333;
+  font-style: italic;
+}
+
+/* Fixed header styles */
+.generic-table .ant-table-thead > tr > th {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  color: black;
+}
+
+/* Enhanced scroll container */
+.table-scroll-container::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.table-scroll-container::-webkit-scrollbar-track {
+  background: #1a1a1a;
+}
+
+.table-scroll-container::-webkit-scrollbar-thumb {
+  background: #444444;
+  border-radius: 4px;
+}
+
+.table-scroll-container::-webkit-scrollbar-thumb:hover {
+  background: #666666;
+}

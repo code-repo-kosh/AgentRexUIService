@@ -1,0 +1,314 @@
+.filters {
+  position: fixed;
+  top: 57px;
+  left: 0;
+  right: 0;
+  z-index: 999;
+  display: flex;
+  gap: 24px;
+  padding: 24px 32px;
+  background: white;
+  align-items: center;
+}
+.anticon.anticon-down svg{
+  width: 14px;
+  height: 14px;
+}
+
+.ant-modal-root .ant-modal-wrap {
+  background-color: #000000d9 !important;
+  z-index: 1002;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.filter-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #374151;
+}
+
+/* Date range styles are now handled by DateRangePicker component */
+
+/* Calendar component alignment */
+.filter-group .default-calender {
+  height: 34px !important;
+  min-height: 34px !important;
+  display: flex !important;
+  align-items: center !important;
+  border: 1px solid #d1d5db !important;
+  border-radius: 6px !important;
+  padding: 8px 12px !important;
+  background: #fff !important;
+  cursor: pointer !important;
+  transition: border-color 0.2s ease !important;
+  width: 100% !important;
+  min-width: 150px !important;
+}
+
+/* Ant Design Select styling */
+.filter-dropdown {
+  min-width: 150px;
+  height: 34px !important;
+  width: 100% !important;
+}
+
+.filter-dropdown .ant-select-selector {
+  border: 1px solid #d1d5db !important;
+  border-radius: 6px !important;
+  box-shadow: none !important;
+  font-size: 14px !important;
+  background: #fff !important;
+  min-height: 34px !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+.filter-dropdown .ant-select-selection-item {
+  color: #374151 !important;
+  font-size: 14px !important;
+  display: flex !important;
+  align-items: center !important;
+  line-height: 1.4 !important;
+}
+
+.filter-dropdown .ant-select-selection-placeholder {
+  color: #6b7280 !important;
+  font-size: 14px !important;
+  display: flex !important;
+  align-items: center !important;
+  line-height: 1.4 !important;
+}
+
+.filter-dropdown .ant-select-arrow {
+  color: #6b7280 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin-top: 0 !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+}
+
+.filter-dropdown .ant-select-selection-search {
+  display: flex !important;
+  align-items: center !important;
+}
+
+.filter-dropdown .ant-select-selection-search-input {
+  display: flex !important;
+  align-items: center !important;
+  line-height: 1.4 !important;
+}
+
+/* Multi-select specific styling */
+.location-multiselect .ant-select-selection-item {
+  background: #f3f4f6 !important;
+  border: 1px solid #d1d5db !important;
+  border-radius: 4px !important;
+  color: #374151 !important;
+  font-size: 12px !important;
+  padding: 2px 8px !important;
+  margin: 2px !important;
+}
+
+.location-multiselect .ant-select-selection-item-remove {
+  color: #6b7280 !important;
+  margin-left: 4px !important;
+}
+
+.location-multiselect .ant-select-selection-item-remove:hover {
+  color: #374151 !important;
+}
+
+.location-multiselect .ant-select-selection-overflow {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+}
+
+.location-multiselect .ant-select-selection-overflow-item {
+  display: flex !important;
+  align-items: center !important;
+}
+
+/* Dropdown options styling */
+.location-multiselect .ant-select-dropdown {
+  border-radius: 6px !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+}
+
+.location-multiselect .ant-select-item {
+  padding: 8px 12px !important;
+  font-size: 14px !important;
+  color: #374151 !important;
+}
+
+.location-multiselect .ant-select-item:hover {
+  background: #f3f4f6 !important;
+}
+
+.location-multiselect .ant-select-item-option-selected {
+  background: #e0f2fe !important;
+  color: #0369a1 !important;
+}
+
+.location-multiselect .ant-select-item-option-selected:hover {
+  background: #e0f2fe !important;
+}
+
+/* Search input styling */
+.location-multiselect .ant-select-selection-search {
+  min-width: 60px !important;
+}
+
+.location-multiselect .ant-select-selection-search-input {
+  font-size: 14px !important;
+  color: #374151 !important;
+}
+
+/* Responsive tags */
+.location-multiselect .ant-select-selection-item:nth-child(n+4) {
+  display: none !important;
+}
+
+.location-multiselect .ant-select-selection-item:nth-child(3)::after {
+  content: " +" attr(data-count) " more";
+  color: #6b7280;
+  font-size: 12px;
+}
+
+/* Location filter container */
+.location-filter-container {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+/* Location display text */
+.location-display-text {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: #374151;
+  font-size: 14px;
+  font-weight: 500;
+  z-index: 1;
+  max-width: calc(100% - 40px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Hide default placeholder when we have custom display */
+.location-multiselect .ant-select-selection-placeholder {
+  opacity: 0;
+}
+
+/* Location dropdown content styling */
+.location-dropdown-content {
+  padding: 0;
+}
+
+.location-search-box {
+  background: #f9fafb;
+  margin-bottom: 4px;
+}
+
+.location-search-input {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.location-search-input:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.location-options {
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.location-actions {
+  margin-top: 4px;
+  display: flex;
+  justify-content: space-around;
+  gap: 4px;
+}
+
+.location-cancel-btn {
+  padding: 6px 16px;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  background: white;
+  color: #374151;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.location-cancel-btn:hover {
+  background: #f3f4f6;
+  border-color: #9ca3af;
+}
+
+.location-confirm-btn {
+  padding: 6px 16px;
+  border: 1px solid #3b82f6;
+  border-radius: 4px;
+  background: #3b82f6;
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.location-confirm-btn:hover {
+  background: #2563eb;
+  border-color: #2563eb;
+}
+
+/* Override default dropdown styling */
+.location-multiselect .ant-select-dropdown {
+  padding: 0 !important;
+  border-radius: 6px !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+}
+
+.location-multiselect .ant-select-item {
+  padding: 8px 12px !important;
+  font-size: 14px !important;
+  color: #374151 !important;
+  border-bottom: 1px solid #f3f4f6 !important;
+}
+
+.location-multiselect .ant-select-item:last-child {
+  border-bottom: none !important;
+}
+
+.location-multiselect .ant-select-item:hover {
+  background: #f3f4f6 !important;
+}
+
+.location-multiselect .ant-select-item-option-selected {
+  background: #e0f2fe !important;
+  color: #0369a1 !important;
+  font-weight: 500 !important;
+}
+
+.location-multiselect .ant-select-item-option-selected:hover {
+  background: #e0f2fe !important;
+}

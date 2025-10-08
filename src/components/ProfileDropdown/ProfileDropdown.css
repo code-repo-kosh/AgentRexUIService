@@ -1,0 +1,124 @@
+.profile-container {
+  position: relative;
+  display: inline-block;
+}
+
+.profile-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #374151;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  padding: 0;
+}
+
+.profile-trigger:hover {
+  background: #1f2937;
+  transform: scale(1.05);
+}
+
+.profile-icon {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600; 
+  font-size: 16px;
+  transition: all 0.2s ease;
+}
+
+/* Profile Dropdown Menu Styling */
+.profile-dropdown-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background: white;
+  border-radius: 20px;
+  border: 1px solid #e5e7eb;
+  min-width: 200px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 1000;
+  margin-top: 8px;
+  animation: fadeIn 0.2s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.profile-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  padding-bottom: 0px;
+}
+
+.profile-avatar {
+  background: #3b82f6;
+  color: white;
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.profile-email {
+  font-size: 14px;
+  color: #374151;
+  font-weight: 500;
+}
+
+.profile-separator {
+  height: 1px;
+  background: #e5e7eb;
+  margin: 12px 0;
+}
+.logout-button-container{
+  padding: 16px;
+  padding-top: 0px;
+}
+
+.logout-button {
+  width: 100%;
+  padding: 8px 16px;
+  background: white;
+  border: 1px solid #3b82f6;
+  border-radius: 50px;
+  color: #3b82f6;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .profile-dropdown-menu {
+    min-width: 180px;
+  }
+  
+  .profile-info {
+    gap: 8px;
+  }
+  
+  .profile-avatar {
+    width: 32px;
+    height: 32px;
+    font-size: 14px;
+  }
+}

@@ -1,0 +1,44 @@
+.scripts-table-container {
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.download-btn {
+  position: fixed;
+  right: 32px;
+  top: 195px;
+  border-radius: 50px;
+  height: 34px;
+  width: 44px;
+  padding: 0 16px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.table-content {
+  padding: 0;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .scripts-table-container {
+    margin: 16px;
+  }
+  
+  .table-header {
+    padding: 16px;
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  
+  .table-header h2 {
+    font-size: 16px;
+  }
+  
+  .download-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}

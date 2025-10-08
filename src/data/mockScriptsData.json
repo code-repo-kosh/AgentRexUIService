@@ -1,0 +1,712 @@
+{
+    "UCP_CLMB_52401": {
+        "status_history": [
+            {
+                "session_id": "session_CLMB_1759745159",
+                "status": "processing",
+                "message": "Script created and queued for processing",
+                "timestamp": "2025-10-06T10:22:40.752044+00:00"
+            },
+            {
+                "message": "Script processed successfully",
+                "status": "successfully_processed",
+                "timestamp": "2025-10-06T10:24:29.343862+00:00"
+            }
+        ],
+        "sessions": [
+            "session_CLMB_1759745159"
+        ],
+        "error_message": null,
+        "processing_end_time": "2025-10-06T10:24:28.948794+00:00",
+        "drug_name": "DEXMETHYLPHENIDATE 2.5 MG TABLET",
+        "patient_dob": "8/1/2016",
+        "prescriber_name": "NTIEGE,INGRID",
+        "processing_start_time": "2025-10-06T10:22:40.380377+00:00",
+        "date_time": "10/5/2025 6:50:00 PM",
+        "created_at": "2025-10-06T10:22:40.774000+00:00",
+        "updated_at": "2025-10-06T10:24:29.354000+00:00",
+        "location_code": "CLMB",
+        "message_type": "NEWRX",
+        "location_name": "Columbia",
+        "session_id": "session_CLMB_1759745159",
+        "signature": null,
+        "raw_data": {
+            "Patient Dob": "8/1/2016",
+            "Facility": "",
+            "Status": "Ready To Process (Authentic EPCS—received via DEA-approved processes)",
+            "Date  Time": "10/5/2025 6:50:00 PM",
+            "RXNO": "",
+            "Prescriber Name": "NTIEGE,INGRID",
+            "Benefit Check": "Benefit Check",
+            "Processed?": "",
+            "Patient Name": "WILLIAMS,MIA",
+            "Last Filled": "8/25/2025 12:00:00 AM",
+            "Printed?": "N",
+            "Patient Address": "11901 Evening Court, Clarksville, MD 21029",
+            "Rph Notes": "",
+            "Prescriber Addr": "2500 NORTH ROLLING ROAD, SUITE 100, WINDSOR MILL",
+            "Drug Name": "DEXMETHYLPHENIDATE 2.5 MG TABLET",
+            "Message Type": "NEWRX",
+            "Pres Notes": ""
+        },
+        "processing_duration_seconds": 108.568417,
+        "status": "successfully_processed",
+        "patient_name": "WILLIAMS,MIA",
+        "status_display": "Successfully Processed"
+    },
+    "UCP_CLMB_23269": {
+        "status_history": [
+            {
+                "session_id": "session_CLMB_1759745159",
+                "status": "processing",
+                "message": "Script created and queued for processing",
+                "timestamp": "2025-10-06T10:20:34.045418+00:00"
+            },
+            {
+                "message": "Script processing failed: Failed to handle popups after process button click",
+                "status": "failed_to_process",
+                "timestamp": "2025-10-06T10:22:36.592812+00:00"
+            }
+        ],
+        "sessions": [
+            "session_CLMB_1759745159"
+        ],
+        "error_message": "Failed to handle popups after process button click",
+        "processing_end_time": "2025-10-06T10:22:36.200235+00:00",
+        "drug_name": "LEXAPRO 10 MG ORAL TABLET",
+        "patient_dob": "9/22/1982",
+        "prescriber_name": "GADAM,PRAVEENA",
+        "processing_start_time": "2025-10-06T10:20:32.650372+00:00",
+        "date_time": "10/4/2025 8:17:00 AM",
+        "created_at": "2025-10-06T10:20:34.061000+00:00",
+        "updated_at": "2025-10-06T10:22:36.617000+00:00",
+        "location_code": "CLMB",
+        "message_type": "NEWRX",
+        "location_name": "Columbia",
+        "session_id": "session_CLMB_1759745159",
+        "signature": null,
+        "raw_data": {
+            "Patient Dob": "9/22/1982",
+            "Facility": "",
+            "Status": "Ready To Process",
+            "Date  Time": "10/4/2025 8:17:00 AM",
+            "RXNO": "",
+            "Prescriber Name": "GADAM,PRAVEENA",
+            "Benefit Check": "Benefit Check",
+            "Processed?": "",
+            "Patient Name": "THOMAS,JEFFERY",
+            "Last Filled": "",
+            "Printed?": "N",
+            "Patient Address": "7075 GARDEN WALK, COLUMBIA, MD 21044",
+            "Rph Notes": "",
+            "Prescriber Addr": "8890 McGaw Rd., Suite 350-360, Columbia",
+            "Drug Name": "LEXAPRO 10 MG ORAL TABLET",
+            "Message Type": "NEWRX",
+            "Pres Notes": ""
+        },
+        "processing_duration_seconds": 123.549863,
+        "status": "failed_to_process",
+        "patient_name": "THOMAS,JEFFERY",
+        "status_display": "Failed to Process"
+    },
+    "UCP_CLMB_65335": {
+        "status_history": [
+            {
+                "session_id": "session_CLMB_1759745159",
+                "status": "processing",
+                "message": "Script created and queued for processing",
+                "timestamp": "2025-10-06T10:17:57.330265+00:00"
+            },
+            {
+                "message": "Script processed successfully",
+                "status": "successfully_processed",
+                "timestamp": "2025-10-06T10:20:29.820421+00:00"
+            }
+        ],
+        "sessions": [
+            "session_CLMB_1759745159"
+        ],
+        "error_message": null,
+        "processing_end_time": "2025-10-06T10:20:28.416390+00:00",
+        "drug_name": "ADZENYS XR-ODT 18.8 MG 24HR EXTENDED RELEASE DISTINTEGRATING ORAL TABLET",
+        "patient_dob": "9/22/1982",
+        "prescriber_name": "GADAM,PRAVEENA",
+        "processing_start_time": "2025-10-06T10:17:55.935808+00:00",
+        "date_time": "10/4/2025 8:17:00 AM",
+        "created_at": "2025-10-06T10:17:57.340000+00:00",
+        "updated_at": "2025-10-06T10:20:29.837000+00:00",
+        "location_code": "CLMB",
+        "message_type": "NEWRX",
+        "location_name": "Columbia",
+        "session_id": "session_CLMB_1759745159",
+        "signature": null,
+        "raw_data": {
+            "Patient Dob": "9/22/1982",
+            "Facility": "",
+            "Status": "Ready To Process (Authentic EPCS—received via DEA-approved processes)",
+            "Date  Time": "10/4/2025 8:17:00 AM",
+            "RXNO": "",
+            "Prescriber Name": "GADAM,PRAVEENA",
+            "Benefit Check": "Benefit Check",
+            "Processed?": "",
+            "Patient Name": "THOMAS,JEFFERY",
+            "Last Filled": "9/17/2025 12:00:00 AM",
+            "Printed?": "N",
+            "Patient Address": "7075 GARDEN WALK, COLUMBIA, MD 21044",
+            "Rph Notes": "",
+            "Prescriber Addr": "8890 McGaw Rd., Suite 350-360, Columbia",
+            "Drug Name": "ADZENYS XR-ODT 18.8 MG 24HR EXTENDED RELEASE DISTINTEGRATING ORAL TABLET",
+            "Message Type": "NEWRX",
+            "Pres Notes": ""
+        },
+        "processing_duration_seconds": 152.480582,
+        "status": "successfully_processed",
+        "patient_name": "THOMAS,JEFFERY",
+        "status_display": "Successfully Processed"
+    },
+    "UCP_CLMB_77269": {
+        "status_history": [
+            {
+                "session_id": "session_CLMB_1759745159",
+                "status": "processing",
+                "message": "Script created and queued for processing",
+                "timestamp": "2025-10-06T10:15:27.169703+00:00"
+            },
+            {
+                "message": "Script processed successfully",
+                "status": "successfully_processed",
+                "timestamp": "2025-10-06T10:17:53.073135+00:00"
+            }
+        ],
+        "sessions": [
+            "session_CLMB_1759745159"
+        ],
+        "error_message": null,
+        "processing_end_time": "2025-10-06T10:17:51.681796+00:00",
+        "drug_name": "ADDERALL 10 MG ORAL TABLET",
+        "patient_dob": "9/22/1982",
+        "prescriber_name": "GADAM,PRAVEENA",
+        "processing_start_time": "2025-10-06T10:15:25.755599+00:00",
+        "date_time": "10/4/2025 8:17:00 AM",
+        "created_at": "2025-10-06T10:15:27.180000+00:00",
+        "updated_at": "2025-10-06T10:17:53.084000+00:00",
+        "location_code": "CLMB",
+        "message_type": "NEWRX",
+        "location_name": "Columbia",
+        "session_id": "session_CLMB_1759745159",
+        "signature": null,
+        "raw_data": {
+            "Patient Dob": "9/22/1982",
+            "Facility": "",
+            "Status": "Ready To Process (Authentic EPCS—received via DEA-approved processes)",
+            "Date  Time": "10/4/2025 8:17:00 AM",
+            "RXNO": "",
+            "Prescriber Name": "GADAM,PRAVEENA",
+            "Benefit Check": "Benefit Check",
+            "Processed?": "",
+            "Patient Name": "THOMAS,JEFFERY",
+            "Last Filled": "9/17/2025 12:00:00 AM",
+            "Printed?": "N",
+            "Patient Address": "7075 GARDEN WALK, COLUMBIA, MD 21044",
+            "Rph Notes": "",
+            "Prescriber Addr": "8890 McGaw Rd., Suite 350-360, Columbia",
+            "Drug Name": "ADDERALL 10 MG ORAL TABLET",
+            "Message Type": "NEWRX",
+            "Pres Notes": ""
+        },
+        "processing_duration_seconds": 145.926197,
+        "status": "successfully_processed",
+        "patient_name": "THOMAS,JEFFERY",
+        "status_display": "Successfully Processed"
+    },
+    "UCP_CLMB_88581": {
+        "status_history": [
+            {
+                "session_id": "session_CLMB_1759745159",
+                "status": "processing",
+                "message": "Script created and queued for processing",
+                "timestamp": "2025-10-06T10:13:35.672054+00:00"
+            },
+            {
+                "message": "Script processed successfully",
+                "status": "successfully_processed",
+                "timestamp": "2025-10-06T10:15:22.932542+00:00"
+            }
+        ],
+        "sessions": [
+            "session_CLMB_1759745159"
+        ],
+        "error_message": null,
+        "processing_end_time": "2025-10-06T10:15:21.540770+00:00",
+        "drug_name": "WEGOVY SUBCUTANEOUS SOLUTION AUTO-INJECTOR 2.4 MG/0.75ML",
+        "patient_dob": "5/12/1988",
+        "prescriber_name": "LEE,DENISE",
+        "processing_start_time": "2025-10-06T10:13:34.270446+00:00",
+        "date_time": "10/4/2025 12:42:00 PM",
+        "created_at": "2025-10-06T10:13:35.683000+00:00",
+        "updated_at": "2025-10-06T10:15:22.943000+00:00",
+        "location_code": "CLMB",
+        "message_type": "NEWRX",
+        "location_name": "Columbia",
+        "session_id": "session_CLMB_1759745159",
+        "signature": null,
+        "raw_data": {
+            "Patient Dob": "5/12/1988",
+            "Facility": "",
+            "Status": "Ready To Process",
+            "Date  Time": "10/4/2025 12:42:00 PM",
+            "RXNO": "",
+            "Prescriber Name": "LEE,DENISE",
+            "Benefit Check": "Benefit Check",
+            "Processed?": "",
+            "Patient Name": "STOCK,AMANDA",
+            "Last Filled": "9/8/2025 12:00:00 AM",
+            "Printed?": "N",
+            "Patient Address": "3045 Sykesville Rd, Westminster, MD 21157",
+            "Rph Notes": "",
+            "Prescriber Addr": "425 California St Suite 1400, Attn WW Clinic, San Francisco",
+            "Drug Name": "WEGOVY SUBCUTANEOUS SOLUTION AUTO-INJECTOR 2.4 MG/0.75ML",
+            "Message Type": "NEWRX",
+            "Pres Notes": ""
+        },
+        "processing_duration_seconds": 107.270324,
+        "status": "successfully_processed",
+        "patient_name": "STOCK,AMANDA",
+        "status_display": "Successfully Processed"
+    },
+    "UCP_CLMB_40629": {
+        "status_history": [
+            {
+                "session_id": "session_CLMB_1759745159",
+                "status": "processing",
+                "message": "Script created and queued for processing",
+                "timestamp": "2025-10-06T10:11:42.449087+00:00"
+            },
+            {
+                "message": "Script processed successfully",
+                "status": "successfully_processed",
+                "timestamp": "2025-10-06T10:13:31.416808+00:00"
+            }
+        ],
+        "sessions": [
+            "session_CLMB_1759745159"
+        ],
+        "error_message": null,
+        "processing_end_time": "2025-10-06T10:13:30.036932+00:00",
+        "drug_name": "MOUNJARO SUBCUTANEOUS SOLUTION AUTO-INJECTOR 5 MG/0.5ML",
+        "patient_dob": "9/8/1980",
+        "prescriber_name": "PISTONE,LORIE",
+        "processing_start_time": "2025-10-06T10:11:41.050545+00:00",
+        "date_time": "10/5/2025 4:56:00 PM",
+        "created_at": "2025-10-06T10:11:42.470000+00:00",
+        "updated_at": "2025-10-06T10:13:31.440000+00:00",
+        "location_code": "CLMB",
+        "message_type": "NEWRX",
+        "location_name": "Columbia",
+        "session_id": "session_CLMB_1759745159",
+        "signature": null,
+        "raw_data": {
+            "Patient Dob": "9/8/1980",
+            "Facility": "",
+            "Status": "Ready To Process",
+            "Date  Time": "10/5/2025 4:56:00 PM",
+            "RXNO": "",
+            "Prescriber Name": "PISTONE,LORIE",
+            "Benefit Check": "Benefit Check",
+            "Processed?": "",
+            "Patient Name": "SOMERVILLE,JERI",
+            "Last Filled": "9/16/2025 12:00:00 AM",
+            "Printed?": "N",
+            "Patient Address": "3112 WOODHOME AVE, PARKVILLE, MD 21234",
+            "Rph Notes": "",
+            "Prescriber Addr": "425 California St Suite 1400, Attn WW Clinic, San Francisco",
+            "Drug Name": "MOUNJARO SUBCUTANEOUS SOLUTION AUTO-INJECTOR 5 MG/0.5ML",
+            "Message Type": "NEWRX",
+            "Pres Notes": ""
+        },
+        "processing_duration_seconds": 108.986387,
+        "status": "successfully_processed",
+        "patient_name": "SOMERVILLE,JERI",
+        "status_display": "Successfully Processed"
+    },
+    "UCP_CLMB_82908": {
+        "status_history": [
+            {
+                "session_id": "session_CLMB_1759745159",
+                "status": "processing",
+                "message": "Script created and queued for processing",
+                "timestamp": "2025-10-06T10:09:30.485295+00:00"
+            },
+            {
+                "message": "Script processed successfully",
+                "status": "successfully_processed",
+                "timestamp": "2025-10-06T10:11:38.273816+00:00"
+            }
+        ],
+        "sessions": [
+            "session_CLMB_1759745159"
+        ],
+        "error_message": null,
+        "processing_end_time": "2025-10-06T10:11:36.893526+00:00",
+        "drug_name": "BUPRENORPHINE HCL-NALOXONE HCL 8-2 MG SUBLINGUAL TABLET SUBLINGUAL",
+        "patient_dob": "7/9/1954",
+        "prescriber_name": "SIMO,ARMEL",
+        "processing_start_time": "2025-10-06T10:09:29.100224+00:00",
+        "date_time": "10/4/2025 8:13:00 PM",
+        "created_at": "2025-10-06T10:09:30.496000+00:00",
+        "updated_at": "2025-10-06T10:11:38.283000+00:00",
+        "location_code": "CLMB",
+        "message_type": "NEWRX",
+        "location_name": "Columbia",
+        "session_id": "session_CLMB_1759745159",
+        "signature": null,
+        "raw_data": {
+            "Patient Dob": "7/9/1954",
+            "Facility": "",
+            "Status": "Ready To Process (Authentic EPCS—received via DEA-approved processes)",
+            "Date  Time": "10/4/2025 8:13:00 PM",
+            "RXNO": "",
+            "Prescriber Name": "SIMO,ARMEL",
+            "Benefit Check": "Benefit Check",
+            "Processed?": "",
+            "Patient Name": "POWERS,JACKIE",
+            "Last Filled": "",
+            "Printed?": "N",
+            "Patient Address": "7208 mockingbird cir, Glen Burnie, MD 21060",
+            "Rph Notes": "",
+            "Prescriber Addr": "724 Maiden choice lane, 304, Catonsville",
+            "Drug Name": "BUPRENORPHINE HCL-NALOXONE HCL 8-2 MG SUBLINGUAL TABLET SUBLINGUAL",
+            "Message Type": "NEWRX",
+            "Pres Notes": ""
+        },
+        "processing_duration_seconds": 127.793302,
+        "status": "successfully_processed",
+        "patient_name": "POWERS,JACKIE",
+        "status_display": "Successfully Processed"
+    },
+    "UCP_CLMB_79809": {
+        "status_history": [
+            {
+                "session_id": "session_CLMB_1759745159",
+                "status": "processing",
+                "message": "Script created and queued for processing",
+                "timestamp": "2025-10-06T10:07:47.909111+00:00"
+            },
+            {
+                "message": "Script processed successfully",
+                "status": "successfully_processed",
+                "timestamp": "2025-10-06T10:09:26.306336+00:00"
+            }
+        ],
+        "sessions": [
+            "session_CLMB_1759745159"
+        ],
+        "error_message": null,
+        "processing_end_time": "2025-10-06T10:09:24.924226+00:00",
+        "drug_name": "LAMICTAL 150 MG TABLET",
+        "patient_dob": "4/3/1982",
+        "prescriber_name": "CAESAR,WANDA",
+        "processing_start_time": "2025-10-06T10:07:46.521557+00:00",
+        "date_time": "10/5/2025 12:40:00 PM",
+        "created_at": "2025-10-06T10:07:47.917000+00:00",
+        "updated_at": "2025-10-06T10:09:26.315000+00:00",
+        "location_code": "CLMB",
+        "message_type": "NEWRX",
+        "location_name": "Columbia",
+        "session_id": "session_CLMB_1759745159",
+        "signature": null,
+        "raw_data": {
+            "Patient Dob": "4/3/1982",
+            "Facility": "",
+            "Status": "Ready To Process",
+            "Date  Time": "10/5/2025 12:40:00 PM",
+            "RXNO": "",
+            "Prescriber Name": "CAESAR,WANDA",
+            "Benefit Check": "Benefit Check",
+            "Processed?": "",
+            "Patient Name": "KLUEVER,APRIL",
+            "Last Filled": "8/22/2025 12:00:00 AM",
+            "Printed?": "N",
+            "Patient Address": "8066 Savage Guilford Road, Jessup, MD 20794",
+            "Rph Notes": "",
+            "Prescriber Addr": "10784 Hickory Ridge Rd, Columbia",
+            "Drug Name": "LAMICTAL 150 MG TABLET",
+            "Message Type": "NEWRX",
+            "Pres Notes": ""
+        },
+        "processing_duration_seconds": 98.402669,
+        "status": "successfully_processed",
+        "patient_name": "KLUEVER,APRIL",
+        "status_display": "Successfully Processed"
+    },
+    "UCP_CLMB_75875": {
+        "status_history": [
+            {
+                "session_id": "session_CLMB_1759745159",
+                "status": "processing",
+                "message": "Script created and queued for processing",
+                "timestamp": "2025-10-06T10:06:02.638006+00:00"
+            },
+            {
+                "message": "Script processed successfully",
+                "status": "successfully_processed",
+                "timestamp": "2025-10-06T10:07:43.588773+00:00"
+            }
+        ],
+        "sessions": [
+            "session_CLMB_1759745159"
+        ],
+        "error_message": null,
+        "processing_end_time": "2025-10-06T10:07:42.211895+00:00",
+        "drug_name": "AMITRIPTYLINE 75 MG TABLET",
+        "patient_dob": "2/8/1985",
+        "prescriber_name": "BROWNLEY,JULIE",
+        "processing_start_time": "2025-10-06T10:06:01.250327+00:00",
+        "date_time": "10/5/2025 6:50:00 PM",
+        "created_at": "2025-10-06T10:06:02.642000+00:00",
+        "updated_at": "2025-10-06T10:07:43.598000+00:00",
+        "location_code": "CLMB",
+        "message_type": "NEWRX",
+        "location_name": "Columbia",
+        "session_id": "session_CLMB_1759745159",
+        "signature": null,
+        "raw_data": {
+            "Patient Dob": "2/8/1985",
+            "Facility": "",
+            "Status": "Ready To Process",
+            "Date  Time": "10/5/2025 6:50:00 PM",
+            "RXNO": "0",
+            "Prescriber Name": "BROWNLEY,JULIE",
+            "Benefit Check": "Benefit Check",
+            "Processed?": "",
+            "Patient Name": "CRAWFORD,AMIRA",
+            "Last Filled": "8/25/2025 12:00:00 AM",
+            "Printed?": "N",
+            "Patient Address": "10205 Wincopin Circle Apt 107, Columbia, MD 21044",
+            "Rph Notes": "",
+            "Prescriber Addr": "363 N Colonial Ave, Westminster",
+            "Drug Name": "AMITRIPTYLINE 75 MG TABLET",
+            "Message Type": "NEWRX",
+            "Pres Notes": ""
+        },
+        "processing_duration_seconds": 100.961568,
+        "status": "successfully_processed",
+        "patient_name": "CRAWFORD,AMIRA",
+        "status_display": "Successfully Processed"
+    },
+    "UCP_GMNT_78269": {
+        "status_history": [
+            {
+                "session_id": "session_GMNT_1759744880",
+                "status": "processing",
+                "message": "Script created and queued for processing",
+                "timestamp": "2025-10-06T10:03:26.185925+00:00"
+            },
+            {
+                "message": "Script processed successfully",
+                "status": "successfully_processed",
+                "timestamp": "2025-10-06T10:05:13.689600+00:00"
+            }
+        ],
+        "sessions": [
+            "session_GMNT_1759744880"
+        ],
+        "error_message": null,
+        "processing_end_time": "2025-10-06T10:05:13.476211+00:00",
+        "drug_name": "PROMETHAZINE-DM 6.25-15 MG/5ML ORAL SYRUP",
+        "patient_dob": "9/25/1944",
+        "prescriber_name": "ZHOU,XIAO",
+        "processing_start_time": "2025-10-06T10:03:25.960988+00:00",
+        "date_time": "10/4/2025 8:17:00 PM",
+        "created_at": "2025-10-06T10:03:26.210000+00:00",
+        "updated_at": "2025-10-06T10:05:13.715000+00:00",
+        "location_code": "GMNT",
+        "message_type": "NEWRX",
+        "location_name": "GermanTown",
+        "session_id": "session_GMNT_1759744880",
+        "signature": null,
+        "raw_data": {
+            "Patient Dob": "9/25/1944",
+            "Script Version": "2017071",
+            "Status": "Ready To Process",
+            "Date  Time": "10/4/2025 8:17:00 PM",
+            "RXNO": "",
+            "Prescriber Name": "ZHOU,XIAO",
+            "Message Status": "N",
+            "Processed?": "",
+            "Benefit Check": "Benefit Check",
+            "Patient Name": "TSAI,KUEIMEI",
+            "NABP": "2140844",
+            "Last Filled": "9/13/2025 12:00:00 AM",
+            "Printed?": "N",
+            "Patient Address": "13612 WISTERIS DR, GERMANTOWN, MD 20874",
+            "Rph Notes": "",
+            "Drug Name": "PROMETHAZINE-DM 6.25-15 MG/5ML ORAL SYRUP",
+            "Message Type": "NEWRX"
+        },
+        "processing_duration_seconds": 107.515223,
+        "status": "successfully_processed",
+        "patient_name": "TSAI,KUEIMEI",
+        "status_display": "Successfully Processed"
+    },
+    "UCP_GMNT_97362": {
+        "status_history": [
+            {
+                "session_id": "session_GMNT_1759744880",
+                "status": "processing",
+                "message": "Script created and queued for processing",
+                "timestamp": "2025-10-06T10:01:22.886992+00:00"
+            },
+            {
+                "message": "Script processing failed: Failed to handle popups after process button click",
+                "status": "failed_to_process",
+                "timestamp": "2025-10-06T10:03:22.515200+00:00"
+            }
+        ],
+        "sessions": [
+            "session_GMNT_1759744880"
+        ],
+        "error_message": "Failed to handle popups after process button click",
+        "processing_end_time": "2025-10-06T10:03:22.281898+00:00",
+        "drug_name": "JARDIANCE 10 MG TABLET",
+        "patient_dob": "5/30/1942",
+        "prescriber_name": "GUPTA,ANURAG",
+        "processing_start_time": "2025-10-06T10:01:22.655479+00:00",
+        "date_time": "10/4/2025 8:23:00 PM",
+        "created_at": "2025-10-06T10:01:22.900000+00:00",
+        "updated_at": "2025-10-06T10:03:22.543000+00:00",
+        "location_code": "GMNT",
+        "message_type": "REFRES",
+        "location_name": "GermanTown",
+        "session_id": "session_GMNT_1759744880",
+        "signature": null,
+        "raw_data": {
+            "Patient Dob": "5/30/1942",
+            "Script Version": "2017071",
+            "Status": "Ready To Process",
+            "Date  Time": "10/4/2025 8:23:00 PM",
+            "RXNO": "339584",
+            "Prescriber Name": "GUPTA,ANURAG",
+            "Message Status": "N",
+            "Processed?": "",
+            "Benefit Check": "Benefit Check",
+            "Patient Name": "SABERI,NASRIN",
+            "NABP": "2144993",
+            "Last Filled": "",
+            "Printed?": "N",
+            "Patient Address": "19105 FREDRICK ROAD # 122, GAITHERSBURG, MD 20879",
+            "Rph Notes": "",
+            "Drug Name": "JARDIANCE 10 MG TABLET",
+            "Message Type": "REFRES"
+        },
+        "processing_duration_seconds": 119.626419,
+        "status": "failed_to_process",
+        "patient_name": "SABERI,NASRIN",
+        "status_display": "Failed to Process"
+    },
+    "UCP_GMNT_73908": {
+        "status_history": [
+            {
+                "session_id": "session_GMNT_1759744579",
+                "status": "processing",
+                "message": "Script created and queued for processing",
+                "timestamp": "2025-10-06T09:57:22.881826+00:00"
+            }
+        ],
+        "sessions": [
+            "session_GMNT_1759744579"
+        ],
+        "error_message": null,
+        "processing_end_time": null,
+        "drug_name": "PROMETHAZINE-DM 6.25-15 MG/5ML ORAL SYRUP",
+        "processing_start_time": null,
+        "prescriber_name": "ZHOU,XIAO",
+        "patient_dob": "9/25/1944",
+        "date_time": "10/4/2025 8:17:00 PM",
+        "created_at": "2025-10-06T09:57:22.891000+00:00",
+        "processing_duration_seconds": null,
+        "location_code": "GMNT",
+        "message_type": "NEWRX",
+        "location_name": "GermanTown",
+        "session_id": "session_GMNT_1759744579",
+        "signature": null,
+        "raw_data": {
+            "Patient Dob": "9/25/1944",
+            "Script Version": "2017071",
+            "Status": "Ready To Process",
+            "Date  Time": "10/4/2025 8:17:00 PM",
+            "RXNO": "",
+            "Prescriber Name": "ZHOU,XIAO",
+            "Message Status": "N",
+            "Processed?": "",
+            "Benefit Check": "Benefit Check",
+            "Patient Name": "TSAI,KUEIMEI",
+            "NABP": "2140844",
+            "Last Filled": "9/13/2025 12:00:00 AM",
+            "Printed?": "N",
+            "Patient Address": "13612 WISTERIS DR, GERMANTOWN, MD 20874",
+            "Rph Notes": "",
+            "Drug Name": "PROMETHAZINE-DM 6.25-15 MG/5ML ORAL SYRUP",
+            "Message Type": "NEWRX"
+        },
+        "status": "processing",
+        "updated_at": "2025-10-06T09:57:22.891000+00:00",
+        "patient_name": "TSAI,KUEIMEI",
+        "status_display": "Processing"
+    },
+    "UCP_GMNT_99677": {
+        "status_history": [
+            {
+                "session_id": "session_GMNT_1759744579",
+                "status": "processing",
+                "message": "Script created and queued for processing",
+                "timestamp": "2025-10-06T09:56:23.402147+00:00"
+            },
+            {
+                "message": "Script processing failed: Failed to handle popups after process button click",
+                "status": "failed_to_process",
+                "timestamp": "2025-10-06T09:57:18.404589+00:00"
+            }
+        ],
+        "sessions": [
+            "session_GMNT_1759744579"
+        ],
+        "error_message": "Failed to handle popups after process button click",
+        "processing_end_time": "2025-10-06T09:57:18.197013+00:00",
+        "drug_name": "JARDIANCE 10 MG TABLET",
+        "patient_dob": "5/30/1942",
+        "prescriber_name": "GUPTA,ANURAG",
+        "processing_start_time": "2025-10-06T09:56:23.185094+00:00",
+        "date_time": "10/4/2025 8:23:00 PM",
+        "created_at": "2025-10-06T09:56:23.425000+00:00",
+        "updated_at": "2025-10-06T09:57:18.426000+00:00",
+        "location_code": "GMNT",
+        "message_type": "REFRES",
+        "location_name": "GermanTown",
+        "session_id": "session_GMNT_1759744579",
+        "signature": null,
+        "raw_data": {
+            "Patient Dob": "5/30/1942",
+            "Script Version": "2017071",
+            "Status": "Ready To Process",
+            "Date  Time": "10/4/2025 8:23:00 PM",
+            "RXNO": "339584",
+            "Prescriber Name": "GUPTA,ANURAG",
+            "Message Status": "N",
+            "Processed?": "",
+            "Benefit Check": "Benefit Check",
+            "Patient Name": "SABERI,NASRIN",
+            "NABP": "2144993",
+            "Last Filled": "",
+            "Printed?": "N",
+            "Patient Address": "19105 FREDRICK ROAD # 122, GAITHERSBURG, MD 20879",
+            "Rph Notes": "",
+            "Drug Name": "JARDIANCE 10 MG TABLET",
+            "Message Type": "REFRES"
+        },
+        "processing_duration_seconds": 55.011919,
+        "status": "failed_to_process",
+        "patient_name": "SABERI,NASRIN",
+        "status_display": "Failed to Process"
+    }
+}
