@@ -12,10 +12,7 @@ export default function MultiSelectFilter({ onLocationChange }) {
   const locations = [
     'All',
     'Germantown',
-    'Columbia',
-    'Bethesda',
-    'Silver Spring',
-    'Baltimore'
+    'Columbia'
   ];
 
   const filteredLocations = locations.filter(location =>
