@@ -44,6 +44,39 @@ const transformFirebaseDoc = (doc) => {
     }
   };
 
+  // Format timestamp with time (for processing date)
+  const formatTimestamp = (dateString) => {
+    if (!dateString) return 'N/A';
+    try {
+      // Handle Firebase timestamp
+      if (dateString.toDate) {
+        const date = dateString.toDate();
+        const day = String(date.getDate()).padStart(2, '0');
+        const month = String(date.getMonth() + 1).padStart(2, '0');
+        const year = date.getFullYear();
+        const hours = String(date.getHours()).padStart(2, '0');
+        const minutes = String(date.getMinutes()).padStart(2, '0');
+        return `${day}-${month}-${year} ${hours}:${minutes}`;
+      }
+      
+      // Handle string dates
+      const date = new Date(dateString);
+      if (!isNaN(date.getTime())) {
+        const day = String(date.getDate()).padStart(2, '0');
+        const month = String(date.getMonth() + 1).padStart(2, '0');
+        const year = date.getFullYear();
+        const hours = String(date.getHours()).padStart(2, '0');
+        const minutes = String(date.getMinutes()).padStart(2, '0');
+        return `${day}-${month}-${year} ${hours}:${minutes}`;
+      }
+      
+      return 'N/A';
+    } catch (error) {
+      console.error('Error formatting timestamp:', error);
+      return 'N/A';
+    }
+  };
+
   // Calculate processing time
   const calculateTimeTaken = () => {
     if (data.processing_duration_seconds) {
@@ -127,8 +160,12 @@ const ScriptsDashboard = () => {
             const data = doc.data();
             fetchedData[doc.id] = data;
             
-            const transformedScript = transformFirebaseDoc(doc);
-            scriptsArray.push(transformedScript);
+            // Only include scripts that are successfully_processed or failed_to_process
+            const allowedStatuses = ['successfully_processed', 'failed_to_process'];
+            if (allowedStatuses.includes(data.status)) {
+              const transformedScript = transformFirebaseDoc(doc);
+              scriptsArray.push(transformedScript);
+            }
           } catch (error) {
             console.error('Error transforming document:', doc.id, error);
           }
@@ -141,7 +178,7 @@ const ScriptsDashboard = () => {
         const calculatedStats = calculateStats(fetchedData);
         setStats(calculatedStats);
         
-        // Set all scripts
+        // Set all scripts (already filtered by status)
         setAllScripts(scriptsArray);
         setFilteredScripts(scriptsArray); // Initially show all scripts
         

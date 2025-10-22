@@ -1,6 +1,6 @@
-import React from "react";
-import { Spin } from "antd";
-import { DownloadOutlined } from "@ant-design/icons";
+import React, { useState } from "react";
+import { Spin, Input } from "antd";
+import { DownloadOutlined, SearchOutlined } from "@ant-design/icons";
 import GenericTable from "../GenericTable/GenericTable";
 import "./ScriptsTable.css";
 
@@ -10,6 +10,8 @@ const ScriptsTable = ({
   onDownload,
   onLoadMore,
 }) => {
+  const [searchText, setSearchText] = useState({});
+
   // Function to format status text
   const formatStatusText = (status) => {
     const statusTextMap = {
@@ -49,6 +51,111 @@ const ScriptsTable = ({
     }
   };
 
+  // Function to format timestamp with time
+  const formatTimestamp = (dateString) => {
+    if (!dateString || dateString === "N/A") return "N/A";
+    
+    try {
+      // Parse DD-MM-YYYY format
+      const [day, month, year] = dateString.split('-');
+      if (!day || !month || !year) return dateString;
+      
+      // Create date object (month is 0-indexed in JavaScript)
+      const date = new Date(year, month - 1, day);
+      
+      // Format to MMM DD, YYYY
+      const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+                         'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      
+      const formattedMonth = monthNames[date.getMonth()];
+      const formattedDay = date.getDate().toString().padStart(2, '0');
+      const formattedYear = date.getFullYear();
+      const hours = date.getHours().toString().padStart(2, '0');
+      const minutes = date.getMinutes().toString().padStart(2, '0');
+      
+      return `${formattedMonth} ${formattedDay}, ${formattedYear} ${hours}:${minutes}`;
+    } catch (error) {
+      console.error('Error formatting timestamp:', error);
+      return dateString; // Return original if formatting fails
+    }
+  };
+
+  // Handle search
+  const handleSearch = (dataIndex, value) => {
+    setSearchText(prev => ({
+      ...prev,
+      [dataIndex]: value
+    }));
+  };
+
+  // Filter scripts based on search
+  const filteredScripts = scripts.filter(script => {
+    return Object.keys(searchText).every(key => {
+      if (!searchText[key]) return true;
+      
+      const scriptValue = script[key];
+      if (scriptValue === null || scriptValue === undefined) return false;
+      
+      // Special handling for status
+      if (key === 'status') {
+        const formattedStatus = formatStatusText(scriptValue).toLowerCase();
+        return formattedStatus.includes(searchText[key].toLowerCase());
+      }
+      
+      // Special handling for dates
+      if (key === 'orderDate' || key === 'fillDate' || key === 'processingDate') {
+        const formattedDate = formatDate(scriptValue).toLowerCase();
+        return formattedDate.includes(searchText[key].toLowerCase());
+      }
+      
+      return scriptValue.toString().toLowerCase().includes(searchText[key].toLowerCase());
+    });
+  });
+
+  // Get column search props
+  const getColumnSearchProps = (dataIndex) => ({
+    filterDropdown: ({ setSelectedKeys, selectedKeys, confirm, clearFilters }) => (
+      <div style={{ padding: 8 }}>
+        <Input
+          placeholder={`Search ${dataIndex}`}
+          value={selectedKeys[0]}
+          onChange={e => setSelectedKeys(e.target.value ? [e.target.value] : [])}
+          onPressEnter={() => {
+            confirm();
+            handleSearch(dataIndex, selectedKeys[0]);
+          }}
+          style={{ width: 188, marginBottom: 8, display: 'block' }}
+        />
+        <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+          <button
+            type="button"
+            onClick={() => {
+              clearFilters();
+              handleSearch(dataIndex, '');
+              confirm();
+            }}
+            style={{ width: 90 }}
+          >
+            Reset
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              confirm();
+              handleSearch(dataIndex, selectedKeys[0]);
+            }}
+            style={{ width: 90 }}
+          >
+            Search
+          </button>
+        </div>
+      </div>
+    ),
+    filterIcon: filtered => (
+      <SearchOutlined style={{ color: filtered ? '#1890ff' : undefined }} />
+    ),
+  });
+
   // Define columns for the scripts table
   const columns = [
     {
@@ -56,6 +163,7 @@ const ScriptsTable = ({
       dataIndex: "scriptId",
       key: "scriptId",
       width: 150,
+      ...getColumnSearchProps('scriptId'),
       render: (scriptId) => (
         <span title={scriptId}>
           {scriptId.length > 15 ? scriptId.substring(0, 15) + '...' : scriptId}
@@ -72,6 +180,7 @@ const ScriptsTable = ({
       dataIndex: "orderDate",
       key: "orderDate",
       width: 140,
+      ...getColumnSearchProps('orderDate'),
       render: (orderDate) => formatDate(orderDate),
     },
     {
@@ -84,6 +193,7 @@ const ScriptsTable = ({
       dataIndex: "fillDate",
       key: "fillDate",  
       width: 140,
+      ...getColumnSearchProps('fillDate'),
       render: (fillDate) => formatDate(fillDate),
     },
     {
@@ -91,14 +201,21 @@ const ScriptsTable = ({
       dataIndex: "location",
       key: "location",
       width: 120,
+      ...getColumnSearchProps('location'),
     },
     {
-      title: "Processing Date",
+      title: (
+        <div className="order-date-title">
+          <span>Processing Date</span>
+          <span>(MMM DD, YYYY)</span>
+        </div>
+      ),
       dataIndex: "processingDate",
       key: "processingDate",
       width: 140,
       align: "left",
-      render: (processingDate) => formatDate(processingDate),
+      ...getColumnSearchProps('processingDate'),
+      render: (processingDate) => formatTimestamp(processingDate),
     },
     {
       title: "Status",
@@ -106,6 +223,7 @@ const ScriptsTable = ({
       key: "status",
       width: 120,
       align: "left",
+      ...getColumnSearchProps('status'),
       render: (status) => {
         const statusColors = {
           'successfully_processed': '#52c41a',
@@ -130,10 +248,10 @@ const ScriptsTable = ({
   // Handle download action
   const handleDownload = () => {
     if (onDownload) {
-      onDownload(scripts);
+      onDownload(filteredScripts);
     } else {
       // Default download functionality - export to CSV
-      const csvContent = generateCSV(scripts);
+      const csvContent = generateCSV(filteredScripts);
       downloadCSV(csvContent, `scripts_${new Date().toISOString().split('T')[0]}.csv`);
     }
   };
@@ -196,7 +314,7 @@ const ScriptsTable = ({
           </div>
         ) : (
           <GenericTable
-            data={scripts}
+            data={filteredScripts}
             columns={columns}
             loading={false}
             rowKey="id"

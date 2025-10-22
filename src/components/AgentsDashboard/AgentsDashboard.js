@@ -1,62 +1,71 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Button, Space } from 'antd';
 import { PlayCircleOutlined, PauseCircleOutlined, StopOutlined } from '@ant-design/icons';
+import { collection, query, orderBy, onSnapshot } from 'firebase/firestore';
+import { db } from '../Firebase/firebase';
 import Header from '../Header/Header';
 import GenericTable from '../GenericTable/GenericTable';
 import './AgentsDashboard.css';
 
-// Mock data for agents based on the image
-const mockAgents = [
-  {
-    id: 1,
-    location: 'Germantown',
-    status: 'Running',
-    activity: 'Processing Entries',
-    entriesProcessed: 23,
-    lastActive: 'Now',
-    isActive: true
-  },
-  {
-    id: 2,
-    location: 'Columbia',
-    status: 'Running',
-    activity: 'Processing Entries',
-    entriesProcessed: 23,
-    lastActive: 'Now',
-    isActive: true
-  },
-  {
-    id: 3,
-    location: 'Bethesda',
-    status: 'Running',
-    activity: 'Processing Entries',
-    entriesProcessed: 23,
-    lastActive: 'Now',
-    isActive: true
-  },
-  {
-    id: 4,
-    location: 'Silver Spring',
-    status: 'Running',
-    activity: 'Processing Entries',
-    entriesProcessed: 23,
-    lastActive: 'Now',
-    isActive: false // Slightly faded controls
-  },
-  {
-    id: 5,
-    location: 'Baltimore',
-    status: 'Running',
-    activity: 'Processing Entries',
-    entriesProcessed: 23,
-    lastActive: 'Now',
-    isActive: true
-  }
-];
-
 const AgentsDashboard = () => {
   const [activeTab, setActiveTab] = useState('agents');
-  const [agents] = useState(mockAgents);
+  const [agents, setAgents] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    // Query to get all sessions ordered by creation date
+    const q = query(
+      collection(db, 'processing_sessions'),
+      orderBy('created_at', 'desc')
+    );
+
+    // Real-time listener
+    const unsubscribe = onSnapshot(q, 
+      (querySnapshot) => {
+        if (!querySnapshot.empty) {
+          // Group sessions by location_code and get the latest for each
+          const sessionsByLocation = {};
+          
+          querySnapshot.docs.forEach(doc => {
+            const data = doc.data();
+            const locationCode = data.location_code;
+            
+            // Only process GMNT (Germantown) and CLMB (Columbia)
+            if (locationCode !== 'GMNT' && locationCode !== 'CLMB') {
+              return;
+            }
+            
+            // Only keep the first (latest) session for each location
+            if (!sessionsByLocation[locationCode]) {
+              sessionsByLocation[locationCode] = {
+                id: doc.id,
+                location: data.location_name || 'Unknown',
+                status: data.status || 'Unknown',
+                activity: 'Processing Entries',
+                entriesProcessed: data.total_scripts || 0,
+                lastActive: 'Now',
+                isActive: true,
+                sessionData: data // Store full session data for reference
+              };
+            }
+          });
+          
+          // Convert to array for rendering
+          setAgents(Object.values(sessionsByLocation));
+        } else {
+          setAgents([]);
+        }
+        setLoading(false);
+      },
+      (err) => {
+        console.error('Error fetching session data:', err);
+        setLoading(false);
+      }
+    );
+
+    // Cleanup subscription on unmount
+    return () => unsubscribe();
+  }, []);
 
   const handleTabChange = (tab) => {
     setActiveTab(tab);
@@ -177,6 +186,7 @@ const AgentsDashboard = () => {
           scroll={{ x: 'max-content' }}
           className="agents-table"
           enableExpand={false}
+          loading={loading}
         />
       </div>
     </div>

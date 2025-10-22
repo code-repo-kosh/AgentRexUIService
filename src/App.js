@@ -4,7 +4,7 @@ import { AuthProvider } from './contexts/AuthContext';
 import ProtectedRoute from './components/ProtectedRoute/ProtectedRoute';
 import Login from './components/Login/Login';
 import ScriptsDashboard from './components/ScriptsDashboard/ScriptsDashboard';
-import AgentsDashboard from './components/AgentsDashboard/AgentsDashboard';
+import AgentsView from './components/AgentsDashboard/AgentsDashboard';
 import './App.css';
 
 function App() {
@@ -29,7 +29,7 @@ function App() {
               path="/agents" 
               element={
                 <ProtectedRoute>
-                  <AgentsDashboard />
+                  <AgentsView />
                 </ProtectedRoute>
               } 
             />

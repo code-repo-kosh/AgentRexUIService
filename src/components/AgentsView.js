@@ -5,34 +5,45 @@ import { db } from '../firebase';
 
 
 const AgentsView = () => {
-  const [sessionData, setSessionData] = useState(null);
+  const [sessionData, setSessionData] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    // Query to get the latest session
+    // Query to get all sessions ordered by creation date
     const q = query(
       collection(db, 'processing_sessions'),
-      orderBy('created_at', 'desc'),
-      limit(1)
+      orderBy('created_at', 'desc')
     );
 
     // Real-time listener
     const unsubscribe = onSnapshot(q, 
       (querySnapshot) => {
         if (!querySnapshot.empty) {
-          const doc = querySnapshot.docs[0];
-          const data = doc.data();
-          setSessionData({
-            id: doc.id,
-            ...data,
-            // Convert Firestore timestamps to readable format
-            start_time: data.start_time?.toDate().toLocaleString(),
-            created_at: data.created_at?.toDate().toLocaleString(),
-            updated_at: data.updated_at?.toDate().toLocaleString()
+          // Group sessions by location_code and get the latest for each
+          const sessionsByLocation = {};
+          
+          querySnapshot.docs.forEach(doc => {
+            const data = doc.data();
+            const locationCode = data.location_code;
+            
+            // Only keep the first (latest) session for each location
+            if (!sessionsByLocation[locationCode]) {
+              sessionsByLocation[locationCode] = {
+                id: doc.id,
+                ...data,
+                // Convert Firestore timestamps to readable format
+                start_time: data.start_time?.toDate().toLocaleString(),
+                created_at: data.created_at?.toDate().toLocaleString(),
+                updated_at: data.updated_at?.toDate().toLocaleString()
+              };
+            }
           });
+          
+          // Convert to array for rendering
+          setSessionData(Object.values(sessionsByLocation));
         } else {
-          setSessionData(null);
+          setSessionData([]);
         }
         setLoading(false);
       },
@@ -80,7 +91,7 @@ const AgentsView = () => {
     );
   }
 
-  if (!sessionData) {
+  if (!sessionData || sessionData.length === 0) {
     return (
       <div className="agents-view">
         <div style={{ padding: '2rem', textAlign: 'center' }}>
@@ -254,72 +265,74 @@ const AgentsView = () => {
             </tr>
           </thead>
           <tbody>
-            <tr>
-              <td className="location-cell">
-                {sessionData.session_id}
-              </td>
-              <td className="status-cell">
-                <span className="status-badge">
-                  <span 
-                    className="status-indicator"
-                    style={{ backgroundColor: getStatusColor(sessionData.status) }}
-                  ></span>
-                  {sessionData.status || 'Unknown'}
-                </span>
-              </td>
-              <td>
-                <div style={{ fontWeight: 500 }}>
-                  {sessionData.location_name || 'Unknown'}
-                </div>
-                <div style={{ fontSize: '0.813rem', color: '#6b7280' }}>
-                  Code: {sessionData.location_code || 'N/A'}
-                </div>
-              </td>
-              <td className="details-content">
-                <div className="detail-row">
-                  <span className="detail-label">Started:</span>
-                  <span className="detail-value">{sessionData.start_time}</span>
-                </div>
-                <div className="detail-row">
-                  <span className="detail-label">Last Updated:</span>
-                  <span className="detail-value">{sessionData.updated_at}</span>
-                </div>
-                
-                <div className="stats-grid">
-                  <div className="stat-item">
-                    <div className="stat-value" style={{ color: '#22c55e' }}>
-                      {sessionData.successful_scripts || 0}
-                    </div>
-                    <div className="stat-label">Successful</div>
-                  </div>
-                  <div className="stat-item">
-                    <div className="stat-value" style={{ color: '#ef4444' }}>
-                      {sessionData.failed_scripts || 0}
-                    </div>
-                    <div className="stat-label">Failed</div>
-                  </div>
-                  <div className="stat-item">
-                    <div className="stat-value" style={{ color: '#3b82f6' }}>
-                      {sessionData.processing_scripts || 0}
-                    </div>
-                    <div className="stat-label">Processing</div>
-                  </div>
-                  <div className="stat-item">
-                    <div className="stat-value" style={{ color: '#f59e0b' }}>
-                      {sessionData.yet_to_process_scripts || 0}
-                    </div>
-                    <div className="stat-label">Pending</div>
-                  </div>
-                </div>
-                
-                <div className="detail-row" style={{ marginTop: '0.5rem', paddingTop: '0.5rem', borderTop: '1px solid #e5e7eb' }}>
-                  <span className="detail-label">Total Scripts:</span>
-                  <span className="detail-value" style={{ fontWeight: 600 }}>
-                    {sessionData.total_scripts || 0}
+            {sessionData.map((session) => (
+              <tr key={session.id}>
+                <td className="location-cell">
+                  {session.session_id}
+                </td>
+                <td className="status-cell">
+                  <span className="status-badge">
+                    <span 
+                      className="status-indicator"
+                      style={{ backgroundColor: getStatusColor(session.status) }}
+                    ></span>
+                    {session.status || 'Unknown'}
                   </span>
-                </div>
-              </td>
-            </tr>
+                </td>
+                <td>
+                  <div style={{ fontWeight: 500 }}>
+                    {session.location_name || 'Unknown'}
+                  </div>
+                  <div style={{ fontSize: '0.813rem', color: '#6b7280' }}>
+                    Code: {session.location_code || 'N/A'}
+                  </div>
+                </td>
+                <td className="details-content">
+                  <div className="detail-row">
+                    <span className="detail-label">Started:</span>
+                    <span className="detail-value">{session.start_time}</span>
+                  </div>
+                  <div className="detail-row">
+                    <span className="detail-label">Last Updated:</span>
+                    <span className="detail-value">{session.updated_at}</span>
+                  </div>
+                  
+                  <div className="stats-grid">
+                    <div className="stat-item">
+                      <div className="stat-value" style={{ color: '#22c55e' }}>
+                        {session.successful_scripts || 0}
+                      </div>
+                      <div className="stat-label">Successful</div>
+                    </div>
+                    <div className="stat-item">
+                      <div className="stat-value" style={{ color: '#ef4444' }}>
+                        {session.failed_scripts || 0}
+                      </div>
+                      <div className="stat-label">Failed</div>
+                    </div>
+                    <div className="stat-item">
+                      <div className="stat-value" style={{ color: '#3b82f6' }}>
+                        {session.processing_scripts || 0}
+                      </div>
+                      <div className="stat-label">Processing</div>
+                    </div>
+                    <div className="stat-item">
+                      <div className="stat-value" style={{ color: '#f59e0b' }}>
+                        {session.yet_to_process_scripts || 0}
+                      </div>
+                      <div className="stat-label">Pending</div>
+                    </div>
+                  </div>
+                  
+                  <div className="detail-row" style={{ marginTop: '0.5rem', paddingTop: '0.5rem', borderTop: '1px solid #e5e7eb' }}>
+                    <span className="detail-label">Total Scripts:</span>
+                    <span className="detail-value" style={{ fontWeight: 600 }}>
+                      {session.total_scripts || 0}
+                    </span>
+                  </div>
+                </td>
+              </tr>
+            ))}
           </tbody>
         </table>
       </div>
