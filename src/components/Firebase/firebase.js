@@ -7,7 +7,7 @@ import { getAuth, GoogleAuthProvider, OAuthProvider } from "firebase/auth";
 // Replace these with your actual Firebase config values
 const firebaseConfig = {
   apiKey: "AIzaSyCH3XovGDm9zkNB0ThN2b4Yjg49mKuSBh8",
-  authDomain: "agentrex-93b4b.firebaseapp.com",
+  authDomain: "ucp.agentrex.io",
   projectId: "agentrex-93b4b",
   storageBucket: "agentrex-93b4b.firebasestorage.app",
   messagingSenderId: "551813308443",

@@ -93,6 +93,7 @@ const transformFirebaseDoc = (doc) => {
     scriptId: doc.id,
     isProcessed: isProcessed,
     orderDate: formatDate(data.date_time),
+    orderDateRaw: data.date_time, // Keep raw date for filtering
     fillDate: formatDate(rawData['Last Filled']),
     amount: null,
     location: data.location_name || 'Unknown',
@@ -125,6 +126,22 @@ const calculateStats = (data) => {
   };
 };
 
+// Helper function to parse DD-MM-YYYY format to Date object
+const parseDateString = (dateString) => {
+  if (!dateString || dateString === 'N/A') return null;
+  
+  try {
+    const [day, month, year] = dateString.split('-').map(Number);
+    if (!day || !month || !year) return null;
+    
+    // Create date at midnight local time
+    return new Date(year, month - 1, day);
+  } catch (error) {
+    console.error('Error parsing date string:', dateString, error);
+    return null;
+  }
+};
+
 const ScriptsDashboard = () => {
   const [activeTab, setActiveTab] = useState('scripts');
   const [allScripts, setAllScripts] = useState([]); // Store all scripts
@@ -132,6 +149,7 @@ const ScriptsDashboard = () => {
   const [firebaseData, setFirebaseData] = useState({});
   const [loading, setLoading] = useState(true);
   const [selectedLocations, setSelectedLocations] = useState([]); // Store selected locations
+  const [selectedDateRange, setSelectedDateRange] = useState(null); // Store selected date range
   const [stats, setStats] = useState({
     totalScripts: 0,
     processedScripts: 0,
@@ -182,8 +200,7 @@ const ScriptsDashboard = () => {
         setAllScripts(scriptsArray);
         setFilteredScripts(scriptsArray); // Initially show all scripts
         
-        //console.log('Total scripts loaded from Firebase:', scriptsArray.length);
-        //console.log('First few scripts:', scriptsArray.slice(0, 3));
+        console.log('Total scripts loaded from Firebase:', scriptsArray.length);
         
         setLoading(false);
       },
@@ -199,51 +216,79 @@ const ScriptsDashboard = () => {
     return () => unsubscribe();
   }, []);
 
-  // Apply location filter whenever selectedLocations or allScripts change
+  // Apply all filters whenever any filter or allScripts change
   useEffect(() => {
-    //console.log('Filtering - Selected locations:', selectedLocations);
-    //console.log('Total scripts available:', allScripts.length);
+    console.log('Applying filters...');
+    console.log('Selected locations:', selectedLocations);
+    console.log('Selected date range:', selectedDateRange);
+    console.log('Total scripts:', allScripts.length);
     
-    // Debug: Log unique locations in the data
-    const uniqueLocations = [...new Set(allScripts.map(s => s.location))];
-    //console.log('Unique locations in data:', uniqueLocations);
-    
-    if (selectedLocations.length === 0 || selectedLocations.includes('All')) {
-      // Show all scripts if no location selected or "All" is selected
-      setFilteredScripts(allScripts);
-      //console.log('Showing all scripts:', allScripts.length);
-    } else {
-      // Filter scripts by selected locations (case-insensitive comparison)
-      const filtered = allScripts.filter(script => {
+    let filtered = [...allScripts];
+
+    // Apply location filter
+    if (selectedLocations.length > 0 && !selectedLocations.includes('All')) {
+      filtered = filtered.filter(script => {
         const scriptLocation = script.location?.trim();
         const isMatch = selectedLocations.some(selectedLoc => 
           selectedLoc.toLowerCase() === scriptLocation?.toLowerCase()
         );
         return isMatch;
       });
-      setFilteredScripts(filtered);
-      //console.log('Filtered scripts:', filtered.length, 'out of', allScripts.length);
-      //console.log('First filtered script location:', filtered[0]?.location);
+      console.log('After location filter:', filtered.length);
     }
-  }, [selectedLocations, allScripts]);
+
+    // Apply date range filter
+    if (selectedDateRange && selectedDateRange.startDate && selectedDateRange.endDate) {
+      const startDate = new Date(selectedDateRange.startDate);
+      const endDate = new Date(selectedDateRange.endDate);
+      
+      // Set time to start and end of day for accurate comparison
+      startDate.setHours(0, 0, 0, 0);
+      endDate.setHours(23, 59, 59, 999);
+      
+      console.log('Filtering by date range:', startDate.toDateString(), 'to', endDate.toDateString());
+      
+      filtered = filtered.filter(script => {
+        // Parse the orderDate (DD-MM-YYYY format)
+        const orderDate = parseDateString(script.orderDate);
+        
+        if (!orderDate) {
+          console.log('Invalid order date for script:', script.id, script.orderDate);
+          return false;
+        }
+        
+        // Reset time to midnight for accurate comparison
+        orderDate.setHours(0, 0, 0, 0);
+        
+        const isInRange = orderDate >= startDate && orderDate <= endDate;
+        
+        return isInRange;
+      });
+      
+      console.log('After date filter:', filtered.length);
+    }
+
+    setFilteredScripts(filtered);
+    console.log('Final filtered scripts:', filtered.length);
+  }, [selectedLocations, selectedDateRange, allScripts]);
 
   const handleTabChange = (tab) => {
     setActiveTab(tab);
   };
 
   const handleDateRangeChange = (dateRange) => {
-    console.log('Date range changed:', dateRange);
-    // Implement date filtering logic here
+    console.log('📅 Date range changed:', dateRange);
+    setSelectedDateRange(dateRange);
   };
 
   const handleLocationChange = (locations) => {
-    //console.log('🔥 handleLocationChange CALLED in ScriptsDashboard:', locations);
+    console.log('📍 Location changed:', locations);
     setSelectedLocations(locations);
   };
 
   const handleStatusChange = (status) => {
     console.log('Status changed:', status);
-    // Implement status filtering logic here
+    // Implement status filtering logic here if needed
   };
 
   const handleDownload = () => {
